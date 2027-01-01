@@ -1,31 +1,64 @@
-function TaskCard({ task, completeTask, deleteTask }) {
-  return (
-    <div className="task-card">
-      <div>
-        <h3 className={task.completed ? "completed" : ""}>
-          {task.title}
-        </h3>
+function TaskCard({ task, updateTask, deleteTask }) {
 
-        <span className={task.completed ? "done" : "pending"}>
-          {task.completed ? "Completed" : "Pending"}
-        </span>
-      </div>
+    const handleDragStart = (e) => {
+        e.dataTransfer.setData(
+            "taskId",
+             String(task.id)
+    );
+
+    e.dataTransfer.effectAllowed = "move";
+  };
+
+  return (
+    <div
+      className="task-card"
+      draggable="true"
+      onDragStart={handleDragStart}
+    >
+
+      <h3>{task.title}</h3>
 
       <div className="actions">
-        <button
-          onClick={() => completeTask(task.id)}
-          className="complete-btn"
-        >
-          {task.completed ? "Undo" : "Complete"}
-        </button>
+
+        {task.status !== "todo" && (
+          <button
+            onClick={() =>
+              updateTaskStatus(task.id, "todo")
+            }
+          >
+            To Do
+          </button>
+        )}
+
+        {task.status !== "inprogress" && (
+          <button
+            onClick={() =>
+              updateTaskStatus(task.id, "inprogress")
+            }
+          >
+            In Progress
+          </button>
+        )}
+
+        {task.status !== "completed" && (
+          <button
+            onClick={() =>
+              updateTaskStatus(task.id, "completed")
+            }
+          >
+            Complete
+          </button>
+        )}
 
         <button
-          onClick={() => deleteTask(task.id)}
           className="delete-btn"
+          onClick={() => deleteTask(task.id)}
         >
           Delete
         </button>
+
       </div>
+
     </div>
   );
 }
