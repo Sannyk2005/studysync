@@ -1,11 +1,38 @@
-import { useState } from "react";
+import { useState, useEffect } from "react";
 
 import Navbar from "./components/Navbar";
 import TaskForm from "./components/TaskForm";
 import TaskBoard from "./components/TaskBoard";
 
 function App() {
-  const [tasks, setTasks] = useState([]);
+    const [tasks, setTasks] = useState(() => {
+      const savedTasks = localStorage.getItem("studysync-tasks");
+
+    if (savedTasks) {
+      try {
+        return JSON.parse(savedTasks).map((task) => ({
+          ...task,
+          status:
+            task.status ||
+            (task.completed ? "completed" : "todo")
+        }));
+      } catch {
+        return [];
+      }
+    }
+
+    return [];
+  });
+
+  const [search, setSearch] = useState("");
+
+  // Save tasks to Local Storage
+  useEffect(() => {
+    localStorage.setItem(
+      "studysync-tasks",
+      JSON.stringify(tasks)
+    );
+  }, [tasks]);
 
   // Add new task
   const addTask = (title) => {
@@ -15,15 +42,15 @@ function App() {
       completed: false
     };
 
-    setTasks([...tasks, newTask]);
+    setTasks((prevTasks)=> [...prevTasks, newTask]);
   };
 
-  // Complete or undo task
-  const completeTask = (id) => {
-    setTasks(
-      tasks.map((task) =>
+    // Update task status
+    const updateTaskStatus = (id, newStatus) => {
+    setTasks((prevTasks) =>
+      prevTasks.map((task) =>
         task.id === id
-          ? { ...task, completed: !task.completed }
+          ? { ...task, status: newStatus }
           : task
       )
     );
@@ -31,11 +58,24 @@ function App() {
 
   // Delete task
   const deleteTask = (id) => {
-    setTasks(tasks.filter((task) => task.id !== id));
+    setTasks((prevTasks)=>prevTasks.filter((task) => task.id !== id));
   };
 
+    // Search tasks
+  const filteredTasks = tasks.filter((task) =>
+    task.title.toLowerCase().includes(search.toLowerCase())
+  );
+
+  const todoCount = tasks.filter(
+    (task) => task.status === "todo"
+  ).length;
+
+  const progressCount = tasks.filter(
+    (task) => task.status === "inprogress"
+  ).length;
+
   const completedCount = tasks.filter(
-    (task) => task.completed
+    (task) => task.status === "completed"
   ).length;
 
   const pendingCount = tasks.length - completedCount;
@@ -58,6 +98,16 @@ function App() {
           </div>
 
           <div className="stat-card">
+            <h2>{todoCount}</h2>
+            <p>To Do</p>
+          </div>
+
+          <div className="stat-card">
+            <h2>{progressCount}</h2>
+            <p>In Progress</p>
+          </div>
+
+          <div className="stat-card">
             <h2>{pendingCount}</h2>
             <p>Pending</p>
           </div>
@@ -70,9 +120,18 @@ function App() {
 
         <TaskForm addTask={addTask} />
 
+        {/* Search Tasks */}
+        <input
+          className="search-input"
+          type="text"
+          placeholder="Search your tasks..."
+          value={search}
+          onChange={(e) => setSearch(e.target.value)}
+        />
+
         <TaskBoard
-          tasks={tasks}
-          completeTask={completeTask}
+          tasks={filteredTasks}
+          updateTaskStatus={updateTaskStatus}
           deleteTask={deleteTask}
         />
       </main>
