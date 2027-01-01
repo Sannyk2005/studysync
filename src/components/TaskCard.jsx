@@ -1,4 +1,4 @@
-function TaskCard({ task, updateTask, deleteTask }) {
+function TaskCard({ task, updateTaskStatus, deleteTask }) {
 
     const handleDragStart = (e) => {
         e.dataTransfer.setData(
