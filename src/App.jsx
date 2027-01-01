@@ -45,7 +45,7 @@ function App() {
       <Navbar />
 
       <main className="container">
-        <h1>My Study Task Board</h1>
+        <h1>Daily Task Manager</h1>
         <p className="subtitle">
           Organize your learning, one task at a time.
         </p>
