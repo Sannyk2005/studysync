@@ -1,22 +1,49 @@
-import TaskCard from "./TaskCard";
 
-function TaskBoard({ tasks, completeTask, deleteTask }) {
+import TaskColumn from "./TaskColumn";
+
+function TaskBoard({
+  tasks,
+  updateTaskStatus,
+  deleteTask
+}) {
+
+  const columns = [
+    {
+      title: "To Do",
+      status: "todo"
+    },
+    {
+      title: "In Progress",
+      status: "inprogress"
+    },
+    {
+      title: "Completed",
+      status: "completed"
+    }
+  ];
+
   return (
     <div className="task-board">
-      <h2>My Tasks</h2>
 
-      {tasks.length === 0 ? (
-        <p className="empty">No tasks yet. Add your first task!</p>
-      ) : (
-        tasks.map((task) => (
-          <TaskCard
-            key={task.id}
-            task={task}
-            completeTask={completeTask}
+      {columns.map((column) => {
+
+        const columnTasks = tasks.filter(
+          (task) => task.status === column.status
+        );
+
+        return (
+          <TaskColumn
+            key={column.status}
+            title={column.title}
+            status={column.status}
+            tasks={columnTasks}
+            updateTaskStatus={updateTaskStatus}
             deleteTask={deleteTask}
           />
-        ))
-      )}
+        );
+
+      })}
+
     </div>
   );
 }
