@@ -1,3 +1,6 @@
+
+/* Navbar */
+
 .navbar {
   background: #1e293b;
   color: white;
@@ -11,8 +14,10 @@
   color: #cbd5e1;
 }
 
+/* Main Container */
+
 .container {
-  max-width: 850px;
+  max-width: 1200px;
   margin: 50px auto;
   padding: 20px;
 }
@@ -26,9 +31,11 @@
   margin: 10px 0 30px;
 }
 
+/* Statistics */
+
 .stats {
   display: grid;
-  grid-template-columns: repeat(3, 1fr);
+  grid-template-columns: repeat(4, 1fr);
   gap: 15px;
   margin-bottom: 30px;
 }
@@ -51,19 +58,21 @@
   margin-top: 5px;
 }
 
+/* Task Form */
+
 .task-form {
   display: flex;
   gap: 10px;
-  margin-bottom: 30px;
+  margin-bottom: 20px;
 }
 
 .task-form input {
   flex: 1;
+  min-width: 0;
   padding: 14px;
   border: 1px solid #cbd5e1;
   border-radius: 7px;
   font-size: 15px;
-  min-width: 0;
 }
 
 button {
@@ -79,66 +88,104 @@ button {
   color: white;
 }
 
-.task-board {
-  background: white;
-  padding: 25px;
-  border-radius: 10px;
+/* Search */
+
+.search-input {
+  width: 100%;
+  padding: 13px;
+  margin-bottom: 25px;
+  border: 1px solid #cbd5e1;
+  border-radius: 7px;
+  font-size: 15px;
 }
 
-.task-board h2 {
-  margin-bottom: 20px;
+/* Kanban Board */
+
+.task-board {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 18px;
+  align-items: start;
 }
+
+/* Columns */
+
+.task-column {
+  background: #e9eef6;
+  border-radius: 10px;
+  padding: 18px;
+  min-height: 280px;
+}
+
+.task-column h2 {
+  font-size: 18px;
+  margin-bottom: 5px;
+}
+
+.column-count {
+  color: #64748b;
+  font-size: 13px;
+  margin-bottom: 15px;
+}
+
+.empty-column {
+  color: #94a3b8;
+  font-size: 13px;
+  text-align: center;
+  padding: 30px 5px;
+}
+
+/* Task Cards */
 
 .task-card {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  gap: 15px;
-  padding: 18px 0;
-  border-bottom: 1px solid #e2e8f0;
-}
-
-.task-card h3 {
-  font-size: 16px;
-  margin-bottom: 8px;
+  background: white;
+  padding: 15px;
+  margin-bottom: 12px;
+  border-radius: 8px;
+  cursor: grab;
+  box-shadow: 0 2px 5px #0000000a;
   overflow-wrap: anywhere;
 }
 
-.completed {
-  text-decoration: line-through;
-  color: #94a3b8;
+.task-card:active {
+  cursor: grabbing;
 }
 
-.done {
-  color: #16a34a;
-  font-size: 13px;
+.task-card h3 {
+  font-size: 15px;
+  margin-bottom: 12px;
 }
 
-.pending {
-  color: #d97706;
-  font-size: 13px;
-}
+/* Action Buttons */
 
 .actions {
   display: flex;
-  gap: 8px;
-  flex-shrink: 0;
+  flex-wrap: wrap;
+  gap: 6px;
 }
 
-.complete-btn {
-  background: #dcfce7;
-  color: #15803d;
+.actions button {
+  font-size: 11px;
+  padding: 8px;
+  background: #dbeafe;
+  color: #1d4ed8;
 }
 
-.delete-btn {
+.actions .delete-btn {
   background: #fee2e2;
   color: #dc2626;
 }
 
-.empty {
-  color: #94a3b8;
-  text-align: center;
-  padding: 25px 0;
+/* Responsive Design */
+
+@media (max-width: 850px) {
+  .task-board {
+    grid-template-columns: 1fr;
+  }
+
+  .stats {
+    grid-template-columns: repeat(2, 1fr);
+  }
 }
 
 @media (max-width: 600px) {
@@ -150,20 +197,15 @@ button {
     padding: 18px 5%;
   }
 
+  .task-form {
+    flex-direction: column;
+  }
+
   .stats {
     gap: 8px;
   }
 
   .stat-card {
     padding: 15px 5px;
-  }
-
-  .task-form {
-    flex-direction: column;
-  }
-
-  .task-card {
-    align-items: flex-start;
-    flex-direction: column;
   }
 }
